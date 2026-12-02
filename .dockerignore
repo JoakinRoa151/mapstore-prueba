@@ -1,0 +1,17 @@
+.git
+.gitmodules
+.idea
+.vscode
+.env
+node_modules
+dist
+target
+web/target
+MapStore2/node_modules
+MapStore2/target
+MapStore2/**/target
+npm-debug.log
+coverage
+*.iml
+*.log
+

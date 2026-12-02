@@ -1,0 +1,63 @@
+name: mapstore-prueba
+
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    container_name: mapstore-prueba-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: geostore
+      POSTGRES_USER: geostore
+      POSTGRES_PASSWORD: ${GEOSTORE_DB_PASSWORD:?Defina GEOSTORE_DB_PASSWORD en .env}
+    volumes:
+      - geostore_data:/var/lib/postgresql/data
+      - ./docker/postgres/001-create-geostore-schema.sql:/docker-entrypoint-initdb.d/001-create-geostore-schema.sql:ro
+    ports:
+      - "127.0.0.1:${GEOSTORE_DB_PORT:-5434}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geostore -d geostore"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - mapstore_network
+
+  mapstore:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mapstore-prueba:local
+    container_name: mapstore-prueba-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      GEOSTORE_DB_HOST: postgres
+      GEOSTORE_DB_PORT: "5432"
+      GEOSTORE_DB_NAME: geostore
+      GEOSTORE_DB_USER: geostore
+      GEOSTORE_DB_PASSWORD: ${GEOSTORE_DB_PASSWORD:?Defina GEOSTORE_DB_PASSWORD en .env}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:?Defina INITIAL_ADMIN_PASSWORD en .env}
+    volumes:
+      - mapstore_data:/usr/local/tomcat/datadir
+    ports:
+      - "127.0.0.1:${MAPSTORE_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --spider http://localhost:8080/mapstore/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    networks:
+      - mapstore_network
+
+networks:
+  mapstore_network:
+    driver: bridge
+
+volumes:
+  geostore_data:
+  mapstore_data:
+
