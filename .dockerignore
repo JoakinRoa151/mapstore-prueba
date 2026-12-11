@@ -1,5 +1,4 @@
 .git
-.gitmodules
 .idea
 .vscode
 .env
@@ -10,11 +9,6 @@ web/target
 MapStore2/node_modules
 MapStore2/target
 MapStore2/**/target
-MapStore2/.github
-MapStore2/binary
-MapStore2/docma-template
-MapStore2/docs
-MapStore2/tests
 npm-debug.log
 coverage
 *.iml

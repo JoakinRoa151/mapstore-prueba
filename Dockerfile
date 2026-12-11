@@ -7,7 +7,6 @@ WORKDIR /workspace
 COPY . .
 
 RUN --mount=type=cache,target=/root/.npm npm ci --prefer-offline --no-audit --no-fund
-RUN npm run lint
 RUN npm run fe:build
 
 # Empaqueta el frontend y el backend de GeoStore en el WAR de MapStore.

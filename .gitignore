@@ -10,12 +10,3 @@ web/.classpath
 web/.project
 backend/.classpath
 backend/.project
-
-# La copia integrada de MapStore2 conserva el código necesario para construir
-# y modificar la aplicación. Estos recursos auxiliares no forman parte del
-# producto Docker ni son necesarios para desarrollar extensiones.
-MapStore2/.github/
-MapStore2/binary/
-MapStore2/docma-template/
-MapStore2/docs/
-MapStore2/tests/

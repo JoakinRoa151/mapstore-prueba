@@ -18,14 +18,6 @@
         <artifactId>mapstore-services</artifactId>
         <version>${mapstore-services.version}</version>
     </dependency>
-     <!-- Jackson BOM (for to receive same version of jackson from print-lib)-->
-    <dependency>
-        <groupId>com.fasterxml.jackson</groupId>
-        <artifactId>jackson-bom</artifactId>
-        <version>${jackson.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-    </dependency>
     <!-- ================================================================ -->
     <!-- GeoStore modules -->
     <!-- ================================================================ -->
@@ -42,20 +34,6 @@
       <version>${http_proxy.version}</version>
       <type>war</type>
       <scope>runtime</scope>
-    </dependency>
-    <!-- JUnit -->
-    <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <scope>test</scope>
-      <version>${junit.version}</version>
-    </dependency>
-    <!--  mockito -->
-    <dependency>
-      <groupId>org.mockito</groupId>
-      <artifactId>mockito-core</artifactId>
-      <version>${mockito-core.version}</version>
-      <scope>test</scope>
     </dependency>
     <!-- servlet (provided by the servlet container, never packaged in the WAR) -->
     <dependency>
@@ -417,62 +395,9 @@
             </configuration>
         </plugin>
 
-        <plugin>
-            <groupId>org.codehaus.cargo</groupId>
-            <artifactId>cargo-maven3-plugin</artifactId>
-            <version>${cargo.version}</version>
-            <configuration>
-                <container>
-                    <containerId>tomcat11x</containerId>
-                    <zipUrlInstaller>
-                        <url>
-                            https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/${tomcat.version}/tomcat-${tomcat.version}.zip
-                        </url>
-                    </zipUrlInstaller>
-                </container>
-                <configuration>
-                    <type>standalone</type>
-                    <home>
-                        ${project.build.directory}/apache-tomcat-${tomcat.version}
-                    </home>
-                    <properties>
-                        <cargo.jvmargs>
-                            ${backend.debug.args}
-                            --add-opens=java.base/java.lang=ALL-UNNAMED
-                            --add-opens=java.base/java.io=ALL-UNNAMED
-                            -Djava.util.logging.config.file=${project.basedir}/cargo/logging.properties
-                        </cargo.jvmargs>
-                        <cargo.servlet.port>${tomcat.port}</cargo.servlet.port>
-                        <cargo.logging>low</cargo.logging>
-                    </properties>
-                </configuration>
-                <deployables>
-                    <deployable>
-                        <groupId>${project.groupId}</groupId>
-                        <artifactId>${project.artifactId}</artifactId>
-                        <type>war</type>
-                        <properties>
-                            <context>/mapstore</context>
-                        </properties>
-                    </deployable>
-                </deployables>
-            </configuration>
-        </plugin>
     </plugins>
   </build>
     <profiles>
-        <profile>
-            <id>dev-custom-port</id>
-            <activation>
-                <property>
-                    <name>env.MAPSTORE_BACKEND_PORT</name>
-                </property>
-            </activation>
-            <properties>
-                <!-- Override only if necessary -->
-                <tomcat.port>${env.MAPSTORE_BACKEND_PORT}</tomcat.port>
-            </properties>
-        </profile>
         <profile>
             <id>printing</id>
             <activation>

@@ -3,7 +3,6 @@ name: mapstore-prueba
 services:
   postgres:
     image: postgis/postgis:17-3.5
-    container_name: mapstore-prueba-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: geostore
@@ -20,15 +19,11 @@ services:
       timeout: 5s
       retries: 20
       start_period: 10s
-    networks:
-      - mapstore_network
-
   mapstore:
     build:
       context: .
       dockerfile: Dockerfile
     image: mapstore-prueba:local
-    container_name: mapstore-prueba-app
     restart: unless-stopped
     depends_on:
       postgres:
@@ -50,13 +45,6 @@ services:
       timeout: 5s
       retries: 30
       start_period: 60s
-    networks:
-      - mapstore_network
-
-networks:
-  mapstore_network:
-    driver: bridge
-
 volumes:
   geostore_data:
   mapstore_data:

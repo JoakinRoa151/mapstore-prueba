@@ -10,21 +10,22 @@ pruebas y futuras personalizaciones. No incorpora lógica de negocio específica
 - Java de construcción y ejecución: 17
 - Ejecución soportada: Docker Compose
 
-El código requerido de MapStore2 está integrado en `MapStore2/` como parte de
-este mismo repositorio. No es un submódulo y puede modificarse directamente.
-Se excluyeron documentación multimedia, flujos de CI, binarios autónomos y
-pruebas de infraestructura que no participan en la construcción del producto.
+El código de producción requerido de MapStore2 está integrado en `MapStore2/`
+como parte de este mismo repositorio. No es un submódulo y puede modificarse
+directamente. Se excluyeron pruebas, documentación interna, flujos de CI,
+plantillas de otros proyectos y alternativas de despliegue que no participan
+en la construcción Docker de esta instancia.
 
 ## Estructura
 
 ```text
 mapstore-prueba/
-├── MapStore2/          # Motor frontend y backend integrado
+├── MapStore2/          # Motor frontend integrado requerido por la aplicación
 ├── js/                 # Entrada de la aplicación y futuros plugins
 ├── configs/            # Configuración de mapas y plugins
 ├── assets/             # Recursos gráficos personalizables
 ├── web/                # Empaquetado Java y configuración de GeoStore/proxy
-├── docker/             # Inicialización de PostgreSQL y entrada de MapStore
+├── docker/             # Entrada de MapStore y creación del esquema GeoStore
 ├── Dockerfile          # Construcción multietapa
 ├── compose.yaml        # MapStore y PostgreSQL/PostGIS
 ├── package.json        # Construcción del frontend
@@ -101,7 +102,7 @@ expuestas en archivos versionados.
 
 ## Consideraciones de construcción
 
-Docker construye el frontend, ejecuta las validaciones y empaqueta el WAR; no
+Docker construye el frontend y empaqueta el WAR; no
 se requiere instalar Node.js, npm, Maven, Java ni PostgreSQL en el equipo
 anfitrión. La primera construcción descarga las dependencias y puede tardar
 varios minutos.

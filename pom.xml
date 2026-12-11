@@ -11,12 +11,9 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- platform BOM versions -->
-        <tomcat.port>8080</tomcat.port>
-        <tomcat.version>11.0.27</tomcat.version>
         <jackson.version>2.22.3</jackson.version>
         <guava.version>32.0.0-jre</guava.version>
         <jsr305.version>3.0.2</jsr305.version>
-        <backend.debug.args>-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=8989</backend.debug.args>
         <maven-resources-plugin.version>2.6</maven-resources-plugin.version>
         <maven-war-plugin.version>3.4.0</maven-war-plugin.version>
 
@@ -27,10 +24,6 @@
         <!-- other dependencies (aligned where applicable) -->
         <jakarta.servlet-api.version>6.0.0</jakarta.servlet-api.version>
         <jaxws-api.version>4.0.3</jaxws-api.version>
-        <junit.version>4.13.2</junit.version>
-        <mockito-core.version>4.0.0</mockito-core.version>
-        <cargo.version>1.10.27</cargo.version>
-
         <!-- MapStore‑specific -->
         <mapstore-services.version>1.13.0</mapstore-services.version>
         <geostore-webapp.version>2.7.0</geostore-webapp.version>
