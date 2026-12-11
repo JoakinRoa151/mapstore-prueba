@@ -11,7 +11,7 @@
             classpath*:applicationContext-print.xml
         </param-value>
 	</context-param>
-    <display-name>Proyecto local personalizable de MapStore para SVAR - Web App</display-name>
+    <display-name>MapStore genérico personalizable - Web App</display-name>
 	<context-param>
         <param-name>webAppRootKey</param-name>
         <param-value>geostore.root</param-value>

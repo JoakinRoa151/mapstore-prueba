@@ -8,7 +8,7 @@
   </parent>
   <artifactId>mapstore-prueba-web</artifactId>
   <packaging>war</packaging>
-  <name>Proyecto local personalizable de MapStore para SVAR - WAR</name>
+  <name>MapStore genérico personalizable - WAR</name>
   <url></url>
 
   <dependencies>

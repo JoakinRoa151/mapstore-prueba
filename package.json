@@ -1,7 +1,7 @@
 {
     "name": "mapstore-prueba",
     "version": "1.0.0",
-    "description": "Proyecto local personalizable de MapStore para SVAR",
+    "description": "Instancia genérica y personalizable de MapStore",
     "repository": "",
     "main": "index.js",
     "engines": {

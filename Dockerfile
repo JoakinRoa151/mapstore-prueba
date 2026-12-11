@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
 
 # Construye el frontend personalizado sin depender de Node.js en el host.
-FROM node:22-bookworm-slim AS frontend-builder
+FROM node:22.14.0-bookworm-slim AS frontend-builder
 
 WORKDIR /workspace
 COPY . .
 
-RUN npm ci --no-audit --no-fund
+RUN --mount=type=cache,target=/root/.npm npm ci --prefer-offline --no-audit --no-fund
 RUN npm run lint
 RUN npm run fe:build
 
